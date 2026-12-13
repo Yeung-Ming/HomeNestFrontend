@@ -107,15 +107,15 @@ HomeNest 是一套运行在树莓派上的智能家居系统。FanControl 是其
 
 ## 3. 技术栈
 
-| 类别 | 选型 | 版本 |
-|---|---|---|
-| 框架 | Vue | 3.5 |
-| 构建 | Vite（`rolldown-vite`） | 7.2 |
-| UI | Vuetify | 3.11 |
-| 路由 | Vue Router | 4.6 |
-| 请求 | Axios | 1.13 |
+| 类别 | 选型                              | 版本      |
+| ---- | --------------------------------- | --------- |
+| 框架 | Vue                               | 3.5       |
+| 构建 | Vite（`rolldown-vite`）           | 7.2       |
+| UI   | Vuetify                           | 3.11      |
+| 路由 | Vue Router                        | 4.6       |
+| 请求 | Axios                             | 1.13      |
 | 图标 | `@mdi/js`、`@jamescoyle/vue-icon` | 7.4 / 0.1 |
-| 工具 | `lodash-es` | 4.17 |
+| 工具 | `lodash-es`                       | 4.17      |
 
 运行环境要求：Node.js 20+、pnpm。
 
@@ -141,11 +141,11 @@ pnpm preview
 
 ### 5.1 环境变量
 
-| 变量 | 开发环境 | 生产环境 | 说明 |
-|---|---|---|---|
-| `VITE_API_BASE_URL` | `/api` | `/` | axios 的 `baseURL`，开发期带前缀便于代理识别 |
-| `VITE_PROXY_TARGET` | `http://192.168.3.10:8080` | 不设置 | 仅 Vite 开发服务器使用，生产构建会忽略 |
-| `VITE_API_TIMEOUT` | `10000` | `10000` | 请求超时，单位毫秒 |
+| 变量                | 开发环境                   | 生产环境 | 说明                                         |
+| ------------------- | -------------------------- | -------- | -------------------------------------------- |
+| `VITE_API_BASE_URL` | `/api`                     | `/`      | axios 的 `baseURL`，开发期带前缀便于代理识别 |
+| `VITE_PROXY_TARGET` | `http://192.168.3.10:8080` | 不设置   | 仅 Vite 开发服务器使用，生产构建会忽略       |
+| `VITE_API_TIMEOUT`  | `10000`                    | `10000`  | 请求超时，单位毫秒                           |
 
 > `VITE_` 前缀的变量会被打包进客户端代码，**不要放任何密钥**。
 
@@ -319,21 +319,21 @@ flowchart TD
 
 ### 7.2 与 v1 的差异
 
-| 维度 | v1 | v2 |
-|---|---|---|
-| 请求入口 | `app.provide('axios')` + 页面 `inject` | `src/api/*` 模块化封装 |
-| 后端地址 | 硬编码 `http://192.168.3.12:8080` | 环境变量 + Vite 代理 |
-| 超时 | 3000 毫秒 | 10000 毫秒，可配置 |
-| 响应处理 | 每个页面手写 `success` / `message` 判断 | 拦截器统一解包，`ApiError` 统一抛出 |
-| 设备标识 | 设备名称 `deviceName` | 数字 `device.id` |
-| 路由 | `/detail/:deviceType?/:deviceName?` | `/device/:id`、`/device/new`、`/device/:id/edit` |
-| 详情页 | 页面内直接请求并内联控制逻辑 | 页面只做数据编排，控制与定时拆分为组件 |
-| 定时能力 | 无 | 长期定时 + 短期定时 |
-| 设备类型 | 组件内分散 map | `constants/device.js` + 后端类型列表 |
-| 错误提示 | 页面内零散调用 | `ApiError` + 全局 toast |
-| 构建产物 | `HomeControlFrontEnd/` 入库 | 已删除并加入 `.gitignore` |
-| 死代码 | `OpenState.vue`、`request/index.js` | 已删除 |
-| 未处理路由 | 无兜底 | 未知路径重定向到首页 |
+| 维度       | v1                                      | v2                                               |
+| ---------- | --------------------------------------- | ------------------------------------------------ |
+| 请求入口   | `app.provide('axios')` + 页面 `inject`  | `src/api/*` 模块化封装                           |
+| 后端地址   | 硬编码 `http://192.168.3.12:8080`       | 环境变量 + Vite 代理                             |
+| 超时       | 3000 毫秒                               | 10000 毫秒，可配置                               |
+| 响应处理   | 每个页面手写 `success` / `message` 判断 | 拦截器统一解包，`ApiError` 统一抛出              |
+| 设备标识   | 设备名称 `deviceName`                   | 数字 `device.id`                                 |
+| 路由       | `/detail/:deviceType?/:deviceName?`     | `/device/:id`、`/device/new`、`/device/:id/edit` |
+| 详情页     | 页面内直接请求并内联控制逻辑            | 页面只做数据编排，控制与定时拆分为组件           |
+| 定时能力   | 无                                      | 长期定时 + 短期定时                              |
+| 设备类型   | 组件内分散 map                          | `constants/device.js` + 后端类型列表             |
+| 错误提示   | 页面内零散调用                          | `ApiError` + 全局 toast                          |
+| 构建产物   | `HomeControlFrontEnd/` 入库             | 已删除并加入 `.gitignore`                        |
+| 死代码     | `OpenState.vue`、`request/index.js`     | 已删除                                           |
+| 未处理路由 | 无兜底                                  | 未知路径重定向到首页                             |
 
 ### 7.3 关键约定
 
@@ -347,21 +347,21 @@ flowchart TD
 
 ## 8. 路由与页面
 
-| 路径 | 路由名 | 页面组件 | 说明 |
-|---|---|---|---|
-| `/` | `index` | `views/index/Devices.vue` | 设备列表 |
-| `/device/new` | `device-new` | `views/deviceEdit/DeviceEdit.vue` | 注册设备 |
-| `/device/:id/edit` | `device-edit` | `views/deviceEdit/DeviceEdit.vue` | 编辑设备 |
-| `/device/:id` | `device-detail` | `views/deviceDetail/DeviceDetail.vue` | 详情、控制与定时 |
-| `/:pathMatch(.*)*` | — | — | 重定向到 `/` |
+| 路径               | 路由名          | 页面组件                              | 说明             |
+| ------------------ | --------------- | ------------------------------------- | ---------------- |
+| `/`                | `index`         | `views/index/Devices.vue`             | 设备列表         |
+| `/device/new`      | `device-new`    | `views/deviceEdit/DeviceEdit.vue`     | 注册设备         |
+| `/device/:id/edit` | `device-edit`   | `views/deviceEdit/DeviceEdit.vue`     | 编辑设备         |
+| `/device/:id`      | `device-detail` | `views/deviceDetail/DeviceDetail.vue` | 详情、控制与定时 |
+| `/:pathMatch(.*)*` | —               | —                                     | 重定向到 `/`     |
 
 页面与接口对应关系：
 
-| 页面 | 主要接口 |
-|---|---|
-| 设备列表 | `GET /device` |
-| 设备详情 | `GET /device/{id}`、`POST /device/operate`、`GET /device/{id}/timer`、`GET /device/{id}/temporary-tasks` |
-| 注册设备 | `GET /io`、`GET /device/types`、`POST /device` |
+| 页面     | 主要接口                                                                                                        |
+| -------- | --------------------------------------------------------------------------------------------------------------- |
+| 设备列表 | `GET /device`                                                                                                   |
+| 设备详情 | `GET /device/{id}`、`POST /device/operate`、`GET /device/{id}/timer`、`GET /device/{id}/temporary-tasks`        |
+| 注册设备 | `GET /io`、`GET /device/types`、`POST /device`                                                                  |
 | 编辑设备 | `GET /device/{id}`、`GET /device/{id}/timer`、`GET /io`、`POST /device`、`PUT /device/{id}/timer`、忽略相关接口 |
 
 ## 9. API 一览
@@ -370,20 +370,20 @@ flowchart TD
 
 > 下表路径均为「后端实际路径」。开发环境由 axios 自动加 `/api` 前缀，再由代理去掉。
 
-| 方法 | 路径 | 说明 | 前端封装 |
-|---|---|---|---|
-| GET | `/device?pageNo=&pageSize=` | 设备分页列表 | `listDevices` |
-| GET | `/device/{id}` | 设备详情 | `getDevice` |
-| GET | `/device/types` | 后端支持的设备类型列表 | `listDeviceTypes` |
-| POST | `/device` | 新增设备；带 `deviceId` 时为更新 | `registerDevice` |
-| POST | `/device/operate` | 开关控制，可附带短期任务 | `operateDevice` |
-| GET | `/device/{id}/timer` | 读取长期定时 | `getDeviceTimer` |
-| PUT | `/device/{id}/timer` | 保存或停用长期定时 | `saveDeviceTimer` |
-| POST | `/device/ignore/create_ignore` | 忽略当天（跳过下一次触发） | `createIgnore` |
-| POST | `/device/ignore/remove_ignore` | 取消忽略 | `removeIgnore` |
-| GET | `/device/{id}/temporary-tasks` | 短期任务列表 | `listTemporaryTasks` |
-| DELETE | `/device/{id}/temporary-tasks/{direction}` | 取消指定方向的短期任务 | `cancelTemporaryTask` |
-| GET | `/io?driverBoard=` | IO 列表，可按驱动板过滤 | `listIo` |
+| 方法   | 路径                                       | 说明                             | 前端封装              |
+| ------ | ------------------------------------------ | -------------------------------- | --------------------- |
+| GET    | `/device?pageNo=&pageSize=`                | 设备分页列表                     | `listDevices`         |
+| GET    | `/device/{id}`                             | 设备详情                         | `getDevice`           |
+| GET    | `/device/types`                            | 后端支持的设备类型列表           | `listDeviceTypes`     |
+| POST   | `/device`                                  | 新增设备；带 `deviceId` 时为更新 | `registerDevice`      |
+| POST   | `/device/operate`                          | 开关控制，可附带短期任务         | `operateDevice`       |
+| GET    | `/device/{id}/timer`                       | 读取长期定时                     | `getDeviceTimer`      |
+| PUT    | `/device/{id}/timer`                       | 保存或停用长期定时               | `saveDeviceTimer`     |
+| POST   | `/device/ignore/create_ignore`             | 忽略当天（跳过下一次触发）       | `createIgnore`        |
+| POST   | `/device/ignore/remove_ignore`             | 取消忽略                         | `removeIgnore`        |
+| GET    | `/device/{id}/temporary-tasks`             | 短期任务列表                     | `listTemporaryTasks`  |
+| DELETE | `/device/{id}/temporary-tasks/{direction}` | 取消指定方向的短期任务           | `cancelTemporaryTask` |
+| GET    | `/io?driverBoard=`                         | IO 列表，可按驱动板过滤          | `listIo`              |
 
 ### 9.2 设备对象与提交字段
 
@@ -461,24 +461,24 @@ IO 对象示例（`GET /io`）：
 
 长期定时规则：
 
-| 字段 | 类型 | 说明 |
-|---|---|---|
-| `enable` | boolean | 是否启用 |
-| `dayListForTimerTask` | string[] | `MONDAY` 至 `SUNDAY` |
-| `whatTime` | string | `HH:mm:ss`，前端会把 `HH:mm` 补成 `HH:mm:ss` |
-| `taskHopeState` | boolean | 到点后的目标状态，`true` 为开，`false` 为关 |
-| `taskDuration` | number | 切换后保持的毫秒数，`0` 表示不自动恢复 |
-| `ignores` | string[] | 只读，已忽略的日期列表 |
+| 字段                  | 类型     | 说明                                         |
+| --------------------- | -------- | -------------------------------------------- |
+| `enable`              | boolean  | 是否启用                                     |
+| `dayListForTimerTask` | string[] | `MONDAY` 至 `SUNDAY`                         |
+| `whatTime`            | string   | `HH:mm:ss`，前端会把 `HH:mm` 补成 `HH:mm:ss` |
+| `taskHopeState`       | boolean  | 到点后的目标状态，`true` 为开，`false` 为关  |
+| `taskDuration`        | number   | 切换后保持的毫秒数，`0` 表示不自动恢复       |
+| `ignores`             | string[] | 只读，已忽略的日期列表                       |
 
 短期任务字段：
 
-| 字段 | 类型 | 说明 |
-|---|---|---|
-| `hopeSwitchStatus` | boolean | 到点后希望的状态 |
-| `hopeHowLongChangeStatus` | number | 延迟毫秒数 |
-| `direction` | string | 任务方向，由后端返回，取消接口原样使用 |
-| `fireAt` | string | 预计执行时间，ISO 8601 字符串 |
-| `remainingMs` | number | 剩余毫秒数，`fireAt` 解析失败时作为兜底 |
+| 字段                      | 类型    | 说明                                    |
+| ------------------------- | ------- | --------------------------------------- |
+| `hopeSwitchStatus`        | boolean | 到点后希望的状态                        |
+| `hopeHowLongChangeStatus` | number  | 延迟毫秒数                              |
+| `direction`               | string  | 任务方向，由后端返回，取消接口原样使用  |
+| `fireAt`                  | string  | 预计执行时间，ISO 8601 字符串           |
+| `remainingMs`             | number  | 剩余毫秒数，`fireAt` 解析失败时作为兜底 |
 
 ## 10. 定时任务
 
@@ -565,13 +565,13 @@ export function isSwitchType(code) {
 
 然后替换所有直接比较：
 
-| 文件 | 原写法 | 改成 |
-|---|---|---|
-| `DeviceDetail.vue` | `deviceType === 'switch'` | `isSwitchType(device.value?.deviceType)` |
-| `DeviceEdit.vue` | `device.deviceType !== 'switch'` | `!isSwitchType(device.deviceType)` |
-| `DeviceEdit.vue` | `deviceType: 'switch'` | `deviceType: DEVICE_TYPE_SWITCH` 或类型列表首项 |
-| `DeviceComponent.vue` | `map['switch']` | 用 `isSwitchType()` 判断后取常量图标 |
-| `Error.vue` | 写死「只实现了 switch」 | 改为通用文案或按类型展示 |
+| 文件                  | 原写法                           | 改成                                            |
+| --------------------- | -------------------------------- | ----------------------------------------------- |
+| `DeviceDetail.vue`    | `deviceType === 'switch'`        | `isSwitchType(device.value?.deviceType)`        |
+| `DeviceEdit.vue`      | `device.deviceType !== 'switch'` | `!isSwitchType(device.deviceType)`              |
+| `DeviceEdit.vue`      | `deviceType: 'switch'`           | `deviceType: DEVICE_TYPE_SWITCH` 或类型列表首项 |
+| `DeviceComponent.vue` | `map['switch']`                  | 用 `isSwitchType()` 判断后取常量图标            |
+| `Error.vue`           | 写死「只实现了 switch」          | 改为通用文案或按类型展示                        |
 
 注意事项：
 
@@ -628,16 +628,16 @@ const TYPE_FORM_REGISTRY = {
 
 ### 11.5 扩展检查清单
 
-| 位置 | 作用 | typeCode 变化时要做什么 |
-|---|---|---|
-| `src/constants/device.js` | 类型、触发方式、星期常量 | 更新 code、标签、选项与 `isXxxType()` |
-| `src/views/deviceEdit/DeviceEdit.vue` | 注册/编辑表单 | 默认值、编辑守卫、类型列表归一化、payload、校验 |
-| `src/views/deviceDetail/DeviceDetail.vue` | 详情编排 | 选择控制组件、决定是否展示定时卡片 |
-| `src/components/DeviceComponent.vue` | 列表卡片 | 图标与中文名称映射 |
-| `src/views/Error.vue` | 未知类型兜底 | 更新提示文案 |
-| `src/api/device.js` | 接口封装 | 新类型专属接口；确认字段拼写 |
-| 后端 `GET /device/types` | 类型码来源 | 确认返回的 `code` 与前端一致 |
-| 后端 `POST /device` | 类型码落库 | 确认是否接受新 code、是否允许编辑时切换 |
+| 位置                                      | 作用                     | typeCode 变化时要做什么                         |
+| ----------------------------------------- | ------------------------ | ----------------------------------------------- |
+| `src/constants/device.js`                 | 类型、触发方式、星期常量 | 更新 code、标签、选项与 `isXxxType()`           |
+| `src/views/deviceEdit/DeviceEdit.vue`     | 注册/编辑表单            | 默认值、编辑守卫、类型列表归一化、payload、校验 |
+| `src/views/deviceDetail/DeviceDetail.vue` | 详情编排                 | 选择控制组件、决定是否展示定时卡片              |
+| `src/components/DeviceComponent.vue`      | 列表卡片                 | 图标与中文名称映射                              |
+| `src/views/Error.vue`                     | 未知类型兜底             | 更新提示文案                                    |
+| `src/api/device.js`                       | 接口封装                 | 新类型专属接口；确认字段拼写                    |
+| 后端 `GET /device/types`                  | 类型码来源               | 确认返回的 `code` 与前端一致                    |
+| 后端 `POST /device`                       | 类型码落库               | 确认是否接受新 code、是否允许编辑时切换         |
 
 > 现存的小问题：`constants/device.js` 已定义 `TRIGGER_METHOD_OPTIONS`、`DEVICE_TYPE_LABELS`，但 `DeviceEdit.vue` 仍使用内联的 `triggerItems`，`DeviceComponent.vue` 也维护了自己的 map。扩展类型时建议顺手统一到常量层，减少遗漏。
 
@@ -664,4 +664,4 @@ const TYPE_FORM_REGISTRY = {
 
 ## 14. 许可
 
-本项目为 HomeNest 内部项目，暂未附带开源许可证。未经授权请勿外传或用于商业用途。
+本项目为 <a href="https://github.com/Yeung-Ming">YeeungMing</a> 的图一乐项目，暂未附带开源许可证。未经授权请勿外传或用于商业用途。
