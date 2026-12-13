@@ -1,7 +1,5 @@
 import { createApp } from 'vue'
 import router from './router'
-import instance from './request'
-import { message, success, warn, error } from './plugins/message'
 
 // Vuetify
 import 'vuetify/styles'
@@ -19,7 +17,5 @@ const vuetify = createVuetify({
 
 export const app = createApp(App)
 app.use(router)
-app.provide('axios',instance)
-
 app.use(vuetify)
 app.mount('#app')

@@ -1,69 +1,85 @@
 <script setup>
-import { defineProps, defineEmits } from 'vue'
+import SvgIcon from '@jamescoyle/vue-icon'
+import { mdiDevices } from '@mdi/js'
+import { computed } from 'vue'
 
 const props = defineProps({
-    icon: {
-        type: String,
-        required: true
-    },
-    name: {
-        type: String,
-        required: true
-    },
-    deviceType:{
-        type:String,
-        required:true
-    }
+  device: {
+    type: Object,
+    required: true,
+  },
 })
 
-// 定义点击事件
 const emit = defineEmits(['click'])
 
+const icon = computed(() => {
+  const map = {
+    switch: '/switch.png',
+    speeder: '/Speeder.png',
+  }
+  return map[props.device.deviceType] || ''
+})
+
+const typeLabel = computed(() => {
+  const map = {
+    switch: '开关',
+    speeder: '调速',
+  }
+  return map[props.device.deviceType] || props.device.deviceType || '未知类型'
+})
+
 const handleClick = () => {
-    emit('click', props)
+  emit('click', props.device)
 }
 </script>
 
 <template>
-    <v-card 
-        class="device-inner-card" 
-        elevation="4" 
-        @click="handleClick"
-        style="cursor: pointer;"
-    >
-        <v-container>
-            <v-row no-gutters>
-                <v-col cols="2" xs="2" sm="2">
-                    <v-avatar rounded="0" :image="icon" size="30"></v-avatar>
-                </v-col>
-                <v-col cols="10" xs="10" sm="10">
-                    <span>{{ name }}</span>
-                </v-col>
-            </v-row>
-        </v-container>
-    </v-card>
+  <v-card
+    class="device-inner-card"
+    elevation="4"
+    style="cursor: pointer"
+    @click="handleClick"
+  >
+    <v-container>
+      <v-row no-gutters align="center">
+        <v-col cols="2" class="d-flex align-center">
+          <v-avatar v-if="icon" rounded="0" :image="icon" size="30"></v-avatar>
+          <svg-icon v-else type="mdi" :path="mdiDevices" size="30" />
+        </v-col>
+
+        <v-col cols="6">
+          <div class="text-body-1">{{ device.name }}</div>
+          <div class="text-caption text-medium-emphasis">{{ typeLabel }}</div>
+        </v-col>
+
+        <v-col cols="4" class="d-flex justify-end">
+          <v-chip
+            size="small"
+            variant="flat"
+            :color="device.open ? 'green' : 'grey'"
+          >
+            {{ device.open ? '开' : '关' }}
+          </v-chip>
+        </v-col>
+      </v-row>
+    </v-container>
+  </v-card>
 </template>
 
 <style scoped>
 .device-inner-card {
-    /* 粗边框 */
-    border: 2px solid rgba(0, 0, 0, 0.15) !important;
-    
-    /* 悬停浮动效果 */
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    
-    /* 添加点击时的视觉反馈 */
-    user-select: none;
+  border: 2px solid rgba(0, 0, 0, 0.15) !important;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  user-select: none;
 }
 
 .device-inner-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15) !important;
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15) !important;
 }
 
-/* 点击时的按下效果 */
 .device-inner-card:active {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1) !important;
 }
 </style>

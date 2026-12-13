@@ -12,6 +12,10 @@ dist
 dist-ssr
 *.local
 
+# 构建产物不入库
+HomeControlFrontEnd/
+HomeControlFrontEnd.zip
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
